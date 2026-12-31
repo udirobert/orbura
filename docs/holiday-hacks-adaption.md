@@ -1,8 +1,9 @@
 # Orbura Care Companion × Adaption — Holiday Hacks submission evidence
 
-> Status: **in preparation on 2026-12-31**. This document separates the live
-> product baseline from the work performed for Holiday Hacks. Do not submit
-> until the final status and video link are filled in.
+> Status: **prepared, not submitted, on 2026-12-31**. This document separates
+> the live product baseline from the work performed for Holiday Hacks. The
+> narrated video is uploaded and verified as unlisted; the AutoScientist run is
+> still active, so final training results remain pending.
 
 ## One-sentence product
 
@@ -59,7 +60,8 @@ Built for Holiday Hacks on 2026-12-31:
   `1765db37-883a-40f8-858c-ca677fe8403d`;
 - a new AutoScientist run:
   `1241d036-85e8-4c25-95c6-fcb1f4b8b8be`, using `Qwen/Qwen3.5-4B`;
-- this evidence document and the submission video.
+- this evidence document and the narrated submission video:
+  <https://youtu.be/9b0R9xE9PZo>.
 
 If the organizers require a stricter interpretation of “new project”, this
 baseline must be disclosed rather than hidden. The product pre-existed; the
@@ -115,7 +117,11 @@ AutoScientist hyperparameter recommendation `d60b6b90-a8cf-438d-a60b-19de78cbdd5
 recommended LoRA training with rank 32, alpha 64, dropout 0.05, cosine
 schedule, three epochs, and `train_on_inputs: false`.
 
-Final status, win rate, checkpoint release link, and video link: **pending**.
+Final AutoScientist status, win rate, and checkpoint release link:
+**pending — the run is active**.
+
+Video: <https://youtu.be/9b0R9xE9PZo> — unlisted YouTube, 114 seconds,
+verified playable with `isUnlisted: true` on 2026-12-31.
 
 ## Product boundary shown to judges
 
@@ -156,7 +162,7 @@ is intentionally gitignored because it is reproducible build output.
 **Project name:**
 
 ```text
-Orbura Care Companion — open-model GLP-1 triage inside a deterministic safety boundary
+Orbura Care Companion
 ```
 
 **Description draft, under 250 words:**
@@ -169,18 +175,64 @@ For Holiday Hacks, we built the open-model triage lane with Adaption. The reposi
 Orbura is open source and already includes the patient, clinic-admin, clinician-review, escalation, outcome, and audit workflow. The Holiday Hacks increment is the reproducible Adaption dataset/training pipeline and evidence showing how a small open model fits inside that clinical safety boundary.
 ```
 
-## Video plan, 150–180 seconds
+## Final narrated video
 
-1. **0:00–0:18 — product problem.** Show `/care`; patients disappear between
-   appointments, clinics need exceptions rather than another dashboard.
-2. **0:18–0:40 — working product boundary.** Show the patient check-in,
-   clinician/audit surfaces or code-backed diagrams; deterministic policy owns
-   escalation.
-3. **0:40–1:10 — dataset.** Show generator, example row, hard constraints, and
-   validation results: zero violations, 100% escalation routing.
-4. **1:10–1:35 — Adaption.** Show the raw dataset ID, AutoScientist experiment,
-   model, augmentation, and status/win rate if complete.
-5. **1:35–2:10 — why it matters.** Open small adapter instead of frontier-API
-   dependency, but never the clinical authority.
-6. **2:10–2:30 — honest close.** Baseline disclosure, synthetic data only, no
-   medical advice, open repository.
+Public unlisted link:
+
+```text
+https://youtu.be/9b0R9xE9PZo
+```
+
+The rendered MP4 is 114 seconds, 1920×1080, with voiceover and custom
+thumbnail. It is intentionally not committed to git; deterministic source is
+in `video/holiday-hacks/`.
+
+Timeline:
+
+1. **0:00–0:15 — check-in.** The patient-facing Care Companion flow and the
+   safety boundary around one concerning free-text message.
+2. **0:15–0:34 — boundary.** Patient check-in, deterministic policy, small
+   open adapter, PostgreSQL care record, and clinician review; diagnosis,
+   prescribing, dose changes, and alert suppression are forbidden.
+3. **0:34–0:54 — dataset.** Exact-label rows, hard constraints, zero
+   violations, and 100% correct escalation routing.
+4. **0:54–1:16 — Adaption.** Raw dataset ID, AutoScientist experiment,
+   Qwen3.5-4B, augmentation counts, and recommended LoRA recipe.
+5. **1:16–1:34 — public evidence.** The live `/holiday-hacks` evidence page,
+   repository docs, and honest scope.
+6. **1:34–1:54 — open evidence close.** 5,500 validated rows, zero
+   hard-constraint violations, correct escalation routing, and the product
+   rule: the model helps with language; policy owns safety; people own care.
+
+## Exact form answers prepared
+
+Recorded Google email: `papaandthejimjams@gmail.com`
+
+`Who's on your team?`
+
+```text
+Papa, papaandthejimjams@gmail.com, thisyearnofear
+```
+
+`Name of Your Project`
+
+```text
+Orbura Care Companion
+```
+
+`GitHub Link (Public)`
+
+```text
+https://github.com/udirobert/orbura
+```
+
+`3 Minute Screen Recording Link (Public)`
+
+```text
+https://youtu.be/9b0R9xE9PZo
+```
+
+`Description of Your Project (Under 250 Words)` is the draft above. It is 227
+whitespace-separated words and remains truthful while training is active
+because it says AutoScientist was launched rather than claiming a completed
+checkpoint.
