@@ -1,8 +1,8 @@
 # Orbura Care Companion × Adaption — Holiday Hacks submission evidence
 
-> Status: **final evidence deployed, submission pending final confirmation, 2026-12-31**. This
-> document separates the live product baseline from the Holiday Hacks training
-> and evaluation work. The form has **not** been submitted.
+> Status: **submitted, 2026-12-31**. This document separates the live product
+> baseline from the Holiday Hacks training and evaluation work. Google Forms
+> confirmed: **“Your response has been recorded.”**
 
 ## One-sentence product
 
@@ -390,7 +390,13 @@ be used inside a deterministic safety boundary with human clinical ownership.
 **Project name:**
 
 ```text
-Orbura Care Companion
+Orbura Care Companion — GLP-1 safety companion with an open Adaption adapter
+```
+
+**Team line submitted:**
+
+```text
+Udi Ngethe, papaandthejimjams@gmail.com, udirobert, https://www.linkedin.com/in/udi-ngethe
 ```
 
 **GitHub:**
@@ -427,6 +433,14 @@ For Holiday Hacks, we built and independently validated an Adaption-trained tria
 We generated synthetic exact-label protocol rows, hardened them with instruction attacks and free-text-only red flags, then froze a 200-row adversarial held-out set with 63 attacks and zero detected message overlap. AutoScientist ran an experiment matrix with its augmentation lane disabled across 4B/9B models and epoch variants. The selected generalized 4B adapter reached 98.5% action accuracy, 100% escalation recall, zero critical misses, three conservative false escalations, and 100% message-only red-flag recall. Hosted reference models scored 74.5-82.5% action accuracy with critical misses or more false escalations.
 
 Hand-written out-of-generator probes exposed paraphrased escalation and action-priority failures the frozen table had missed. We generalized the data, retrained, and measured the effect: validation-probe action accuracy improved from 72.7% to 97.0%, fresh audit accuracy from 64.0% to 100.0%, with zero probe critical misses. The repository publishes generator scripts, compressed datasets, hashes, AutoScientist run IDs, row-level outputs, bootstrap intervals, probe evidence, the public adapter, and limitations. AutoScientist win rates were low and are disclosed, but artifact selection uses the task harness. The adapter helps with language. Policy owns safety. People own care.
+```
+
+
+**Sponsor questions submitted:**
+
+```text
+Did you use Swytchcode? No
+Did you use Adaption Labs? Yes
 ```
 
 **Short sponsor/use-of-Adaption answer:**
