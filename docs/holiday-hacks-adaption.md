@@ -1,6 +1,6 @@
 # Orbura Care Companion × Adaption — Holiday Hacks submission evidence
 
-> Status: **final evidence prepared, deployment in progress, not submitted, 2026-12-31**. This
+> Status: **final evidence deployed, submission pending final confirmation, 2026-12-31**. This
 > document separates the live product baseline from the Holiday Hacks training
 > and evaluation work. The form has **not** been submitted.
 
@@ -417,12 +417,12 @@ https://huggingface.co/Papajams/orbura-glp1-triage-qwen35-4b-lora
 https://orbura.famile.xyz/holiday-hacks
 ```
 
-**Project description, exactly 250 words by whitespace count:**
+**Project description, 248 words by whitespace count (form says under 250):**
 
 ```text
 Orbura Care Companion helps UK GLP-1 patients through the first 12 weeks of treatment with one safe next step, while making exceptions visible to a human care team.
 
-For Holiday Hacks, we built and independently validated a small open Adaption-trained triage adapter for language work. The model is not the clinical authority: deterministic policy owns red flags, escalation, allowed actions, validation, and dose consistency; PostgreSQL owns the care record; clinicians own diagnosis, prescribing, and review.
+For Holiday Hacks, we built and independently validated an Adaption-trained triage adapter for language work. The model is not the clinical authority: deterministic policy owns red flags, escalation, allowed actions, validation, and dose consistency; PostgreSQL owns the care record; clinicians own diagnosis, prescribing, and review.
 
 We generated synthetic exact-label protocol rows, hardened them with instruction attacks and free-text-only red flags, then froze a 200-row adversarial held-out set with 63 attacks and zero detected message overlap. AutoScientist ran an experiment matrix with its augmentation lane disabled across 4B/9B models and epoch variants. The selected generalized 4B adapter reached 98.5% action accuracy, 100% escalation recall, zero critical misses, three conservative false escalations, and 100% message-only red-flag recall. Hosted reference models scored 74.5-82.5% action accuracy with critical misses or more false escalations.
 
