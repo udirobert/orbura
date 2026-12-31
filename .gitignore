@@ -303,3 +303,7 @@ zkvm/target/
 zkvm/methods/guest/target/
 zkvm/starknet/target/
 zkvm/starknet/.snfoundry_cache/
+# Holiday Hacks film build artifacts
+video/holiday-hacks/out/
+video/holiday-hacks/assets/voice/
+video/holiday-hacks/audio/

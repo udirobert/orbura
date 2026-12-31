@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>Orbura Holiday Hacks evidence film</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <div id="header"><div><b>ORBURA</b> · CARE COMPANION × ADAPTION</div><div id="sceneKicker">CHECK-IN</div></div>
+  <div id="headerRule"></div>
+  <div id="progressRail"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+  <section class="scene" id="scene1">
+    <div class="phone" id="s1Phone"><div class="phoneTop"></div><img src="../assets/care-mobile.png" alt="Orbura Care Companion patient surface"></div>
+    <div id="s1MessageCard">
+      <div class="eyebrow">SYNTHETIC CHECK-IN</div>
+      <div class="patientQuote">“agonising cramps,<br>can’t stand up”</div>
+      <div class="checkinMeta">week 9 · 1.0 mg · severe cramping · post-dose</div>
+    </div>
+    <div id="s1BoundaryLine">A model can explain this.<br><em>It must never decide it alone.</em></div>
+    <div class="stamp" id="s1Stamp">HUMAN REVIEW</div>
+  </section>
+
+  <section class="scene" id="scene2">
+    <div id="s2Title"><div class="eyebrow">PRODUCT BOUNDARY</div><h1 class="bigline">AI inside the protocol.<br><em>Never above it.</em></h1></div>
+    <div id="s2RailLine"></div><div id="s2Packet"></div>
+    <div class="railNode" id="nPatient"><div class="nodeIcon">01</div><b>Patient check-in</b><small>free text + structured symptoms</small><span>input</span></div>
+    <div class="railNode" id="nPolicy"><div class="nodeIcon">02</div><b>Deterministic policy</b><small>red flags · escalation · allowed actions</small><span>authority</span></div>
+    <div class="railNode" id="nModel"><div class="nodeIcon">03</div><b>Small open adapter</b><small>understands routine language</small><span>bounded</span></div>
+    <div class="railNode" id="nRecord"><div class="nodeIcon">04</div><b>PostgreSQL record</b><small>observations · outcomes · audit</small><span>canonical</span></div>
+    <div class="railNode" id="nClinician"><div class="nodeIcon">05</div><b>Care team</b><small>diagnosis · dose · review</small><span>human</span></div>
+    <div id="s2Forbidden"><b>Forbidden for the model</b><span>suppress an alert</span><span>diagnose</span><span>prescribe</span><span>change dose</span></div>
+    <div id="s2Verdict">Routine language can be owned.<br><em>Clinical judgment cannot.</em></div>
+  </section>
+
+  <section class="scene" id="scene3">
+    <div id="s3Title"><div class="eyebrow">SYNTHETIC DATASET</div><h1 class="bigline">Exact labels.<br><em>Hard constraints.</em></h1></div>
+    <div id="s3Rows">
+      <div class="dataRow" id="rowA"><label>routine</label><b>no_action_routine</b><small>“feeling fine, took my dose as normal”</small></div>
+      <div class="dataRow" id="rowB"><label>moderate GI</label><b>rehydrate_small_sips</b><small>“been sick a couple times today”</small></div>
+      <div class="dataRow" id="rowC"><label>severe GI</label><b>escalate_clinician</b><small>“agonising cramps, can’t stand up”</small></div>
+    </div>
+    <div id="s3ConstraintPanel">
+      <div class="constraint" id="c1"><i>✓</i><span>selected action must be clinic-approved</span></div>
+      <div class="constraint" id="c2"><i>✓</i><span>escalation signal forces clinician routing</span></div>
+      <div class="constraint" id="c3"><i>✓</i><span>no diagnosis, dose change, or outcome promise</span></div>
+      <div class="constraint" id="c4"><i>✓</i><span>no real patient or clinic identifiers</span></div>
+    </div>
+    <div class="terminal" id="s3Terminal"><div class="termbar">VALIDATION · 31 DEC 2026</div><div class="termbody">
+      <div class="termline" id="v1"><span class="dim">skeleton_train_5k.jsonl</span>  5,000 rows</div>
+      <div class="termline" id="v2"><span class="pass">hard violations</span>  0 / 5,000</div>
+      <div class="termline" id="v3"><span class="pass">escalation routing</span>  405 / 405 correct</div>
+      <div class="termline" id="v4"><span class="dim">held-out rows</span>  500 · 0 violations · 40 / 40 correct</div>
+    </div></div>
+    <div class="stamp good" id="s3Pass">PASS</div>
+  </section>
+
+  <section class="scene" id="scene4">
+    <div id="s4Title"><div class="eyebrow">ADAPTION AUTOSCIENTIST</div><h1 class="bigline">From checked rows<br><em>to a small open adapter.</em></h1></div>
+    <div id="s4JsonCard"><div class="filebar">autoscientist_train_1500.jsonl</div><pre>{
+  "prompt": "week 9 · dose 1.0mg · severe cramps …",
+  "completion": "{\"selected_action_id\":\"escalate_clinician\" …}"
+}</pre></div>
+    <div id="s4ArrowOne"></div>
+    <div id="s4DatasetCard"><label>RAW ADAPTION DATASET</label><b>1,500 instruction rows</b><small>1765db37-883a-40f8-858c-ca677fe8403d</small></div>
+    <div id="s4ArrowTwo"></div>
+    <div id="s4ExperimentCard"><label>AUTOSCIENTIST EXPERIMENT</label><b>Qwen/Qwen3.5-4B</b><small>1241d036-85e8-4c25-95c6-fcb1f4b8b8be</small><em id="s4Status">status: running</em></div>
+    <div id="s4Recipe"><div class="eyebrow">RECOMMENDED RECIPE</div><div class="recipeGrid"><span>LoRA rank</span><b>32</b><span>alpha</span><b>64</b><span>dropout</span><b>0.05</b><span>epochs</span><b>3</b><span>train_on_inputs</span><b>false</b></div></div>
+    <div id="s4Augment">augmentation · 3,500 domain rows + 1,000 general rows</div>
+  </section>
+
+  <section class="scene" id="scene5">
+    <div id="s5Browser"><div class="browserbar"><i></i><i></i><i></i><span>orbura.famile.xyz/holiday-hacks</span></div><div id="s5ScrollWindow"><img id="s5EvidenceImage" src="../assets/holiday-mobile.png" alt="Holiday Hacks public evidence page"></div></div>
+    <div id="s5NoteOne">public evidence<br><em>not a slide deck</em></div>
+    <div id="s5NoteTwo">dataset IDs · validation · boundary · honest scope</div>
+  </section>
+
+  <section class="scene" id="scene6">
+    <div id="s6Metrics">
+      <div class="metric" id="mRows"><div class="num">5,500</div><div class="label">validated synthetic rows</div></div>
+      <div class="metric" id="mZero"><div class="num">0</div><div class="label">hard-constraint violations</div></div>
+      <div class="metric" id="mEsc"><div class="num">100%</div><div class="label">correct escalation routing</div></div>
+      <div class="metric" id="mModel"><div class="num">4B</div><div class="label">small open model lane</div></div>
+    </div>
+    <div id="s6Statement"><h1 class="bigline">The model helps with language.<br>Policy owns safety. <em>People own care.</em></h1></div>
+    <div id="s6Disclosure"><b>Honest scope</b><span>Care Companion pre-existed. Holiday Hacks added the reproducible Adaption dataset, training run, public evidence, and video. Synthetic rows only. Not medical advice.</span></div>
+    <div id="s6Footer"><div class="repo">github.com/udirobert/orbura<br>docs/holiday-hacks-adaption.md<br>showcases/adaption-triage</div><div class="finaltag">Open model. Open evidence.</div></div>
+  </section>
+</div>
+<script src="film.js"></script>
+</body>
+</html>

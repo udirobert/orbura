@@ -23,6 +23,17 @@ Produces:
 - `data/skeleton_val_500.jsonl` — 500 held-out validation examples
 - `data/skeleton_pilot_100.jsonl` — 100-example pilot for quick iteration
 
+## Prepare AutoScientist rows
+
+```bash
+python3 prepare_autoscientist.py
+```
+
+Produces `data/autoscientist_train_1500.jsonl`: reproducible prompt/completion
+rows serialized from the validated deterministic skeleton. See
+`../../../docs/holiday-hacks-adaption.md` for the Holiday Hacks evidence and
+run identifiers.
+
 ## Validate Adaption's output
 
 ```bash

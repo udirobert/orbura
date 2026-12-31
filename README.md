@@ -118,6 +118,7 @@ bun run build
 - [Face-scan reliability](docs/face-scan.md)
 - [ZK pipeline](docs/zk-pipeline.md)
 - [Supermemory showcase](docs/supermemory-demo.md)
+- [Holiday Hacks Adaption evidence](docs/holiday-hacks-adaption.md)
 - [Tether/Match Fit historical plan](docs/tether-cup-plan.md)
 - [SKALE privacy showcase](docs/skale-privacy-demo.md)
 - [Legacy materials](docs/legacy/)
