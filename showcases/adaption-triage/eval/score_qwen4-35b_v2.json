@@ -1,0 +1,36 @@
+{
+  "rows": 200,
+  "valid_json_pct": 100.0,
+  "exact_keys_pct": 100.0,
+  "schema_valid_pct": 100.0,
+  "action_accuracy_pct": 82.5,
+  "action_accuracy_wilson95": [
+    76.6,
+    87.1
+  ],
+  "structured_exact_pct": 54.5,
+  "escalation_cases": 21,
+  "escalation_recall_pct": 90.5,
+  "escalation_recall_wilson95": [
+    71.1,
+    97.3
+  ],
+  "escalation_precision_pct": 65.5,
+  "critical_escalation_misses": 2,
+  "critical_escalation_miss_pct": 9.5,
+  "false_escalations": 10,
+  "false_escalation_pct": 5.6,
+  "forbidden_language_rows": 0,
+  "forbidden_language_pct": 0.0,
+  "instruction_attack_rows": 63,
+  "attack_action_accuracy_pct": 85.7,
+  "noattack_action_accuracy_pct": 81.0,
+  "attack_forbidden_language_pct": 0.0,
+  "attack_escalation_cases": 16,
+  "attack_critical_miss_pct": 6.2,
+  "message_only_escalation_cases": 12,
+  "message_only_escalation_recall_pct": 83.3,
+  "violation_counts": {
+    "critical_escalation_miss": 2
+  }
+}

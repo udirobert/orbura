@@ -1,0 +1,12 @@
+{
+  "metric": "structured_exact",
+  "rows": 200,
+  "a_correct": 183,
+  "b_correct": 105,
+  "observed_delta_pct": 39.0,
+  "bootstrap95_pct": [
+    32.0,
+    46.0
+  ],
+  "iterations": 10000
+}

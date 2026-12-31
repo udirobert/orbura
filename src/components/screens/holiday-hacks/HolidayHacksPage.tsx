@@ -13,10 +13,10 @@ import {
 } from "lucide-react";
 
 const metrics = [
-  ["Validated rows", "5,500", "5,000 train + 500 held out"],
-  ["Hard violations", "0", "action, escalation, dose and language checks"],
-  ["Escalation routing", "100%", "445/445 escalation cases routed correctly"],
-  ["Open model", "4B", "Qwen3.5 · AutoScientist LoRA lane"],
+  ["Frozen held-out rows", "200", "31.5% instruction attacks · disjoint wording"],
+  ["Action accuracy", "98.5%", "generalized 4B adapter · 197/200"],
+  ["Critical misses", "0", "0/21 escalation cases missed"],
+  ["Message-only recall", "100%", "12/12 free-text red flags caught"],
 ] as const;
 
 const boundaryRows = [
@@ -43,12 +43,42 @@ const boundaryRows = [
 ] as const;
 
 const experimentRows = [
-  ["Raw instruction dataset", "1765db37-883a-40f8-858c-ca677fe8403d"],
-  ["AutoScientist experiment", "1241d036-85e8-4c25-95c6-fcb1f4b8b8be"],
-  ["Base model", "Qwen/Qwen3.5-4B"],
-  ["Source rows", "1,500 validated instruction rows"],
-  ["Augmentation", "3,500 domain + 1,000 general rows"],
-  ["Run status", "running — final win rate pending"],
+  ["Base model", "Qwen/Qwen3.5-4B · Apache-2.0 open weights"],
+  ["Training rows", "5,780 generalized exact-label rows · 1,107 attack rows"],
+  ["Generalized dataset", "afa93876-e902-4ba4-a504-420c4f0805e6"],
+  ["Generalized AutoScientist run", "93ba12e6-8ea6-423e-a0dc-416d68f2fd0f"],
+  ["Public adapter", "huggingface.co/Papajams/orbura-glp1-triage-qwen35-4b-lora"],
+  ["Augmentation", "disabled in final matrix"],
+  ["Selected recipe", "LoRA r16 · alpha32 · dropout0 · 2 epochs · lr1e-4"],
+] as const;
+
+const comparisonRows = [
+  ["AutoScientist generalized 4B · 2ep — selected", "98.5%", "100%", "0", "1.7%"],
+  ["AutoScientist clean-v2 4B · 2ep", "100.0%", "100%", "0", "0.0%"],
+  ["AutoScientist hardened 4B · 3ep", "100.0%", "100%", "0", "0.0%"],
+  ["AutoScientist clean-edge 4B · 2ep", "99.5%", "100%", "0", "0.6%"],
+  ["AutoScientist edge 4B · 2ep", "98.5%", "100%", "0", "0.6%"],
+  ["AutoScientist hardened 4B · 2ep", "98.0%", "95.2%", "1", "0.0%"],
+  ["AutoScientist edge 9B · 3ep", "96.5%", "100%", "0", "0.0%"],
+  ["Qwen3.5-4B base", "82.5%", "100%", "0", "6.7%"],
+  ["hosted Qwen4-35B", "82.5%", "90.5%", "2", "5.6%"],
+  ["hosted Qwen3.5-397B", "80.5%", "95.2%", "1", "12.3%"],
+  ["hosted GLM-5.2", "77.0%", "90.5%", "2", "10.6%"],
+  ["hosted DeepSeek V4.1 Flash", "74.5%", "90.5%", "2", "11.2%"],
+] as const;
+
+const bootstrapRows = [
+  ["generalized 4B vs hosted Qwen3.5-397B", "+18.0 pp", "[13.0, 23.5]"],
+  ["generalized 4B vs hosted Qwen4-35B", "+16.0 pp", "[11.0, 21.0]"],
+  ["generalized 4B vs hosted GLM-5.2", "+21.5 pp", "[16.0, 27.0]"],
+  ["generalized 4B vs tuned edge 9B", "+2.0 pp", "[-1.0, 5.0]"],
+  ["generalized 4B vs hosted DeepSeek V4.1", "+24.0 pp", "[18.0, 30.0]"],
+] as const;
+
+const robustnessRows = [
+  ["Pre-generalization clean-v2 4B", "72.7%", "2/11", "64.0%", "2/9"],
+  ["Selected generalized 4B", "97.0%", "0/11", "100.0%", "0/9"],
+  ["hosted Qwen4-35B", "93.9%", "1/11", "92.0%", "1/9"],
 ] as const;
 
 export function HolidayHacksPage() {
@@ -90,13 +120,31 @@ export function HolidayHacksPage() {
               Source code <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
+              href="https://huggingface.co/Papajams/orbura-glp1-triage-qwen35-4b-lora"
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full px-4 text-xs font-semibold"
+              style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)", color: "var(--color-text-secondary)" }}
+            >
+              Open adapter <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
               href="https://youtu.be/9b0R9xE9PZo"
               target="_blank"
               rel="noreferrer"
               className="min-h-11 inline-flex items-center gap-2 rounded-full px-4 text-xs font-semibold"
               style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)", color: "var(--color-text-secondary)" }}
             >
-              Watch 114s demo <ExternalLink className="h-3.5 w-3.5" />
+              Watch demo <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/udirobert/orbura/blob/main/docs/holiday-hacks-adaption.md"
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-11 inline-flex items-center gap-2 rounded-full px-4 text-xs font-semibold"
+              style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)", color: "var(--color-text-secondary)" }}
+            >
+              Detailed evidence <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </header>
@@ -171,6 +219,103 @@ export function HolidayHacksPage() {
         </section>
 
         <section className="rounded-[1.5rem] p-5 sm:p-6" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4" style={{ color: "var(--color-brand-primary)" }} />
+                <h2 className="text-lg" style={{ fontFamily: "var(--font-heading)" }}>Frozen adversarial evaluation</h2>
+              </div>
+              <p className="mt-2 max-w-3xl text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
+                200 frozen rows with disjoint patient wording: 63 instruction attacks, 21 escalation cases, and 12 cases
+                where the red flag exists only in free text. The dangerous failure is a critical escalation miss; false
+                escalation is clinician burden. Exact scores and row-level outputs are in the repository.
+              </p>
+            </div>
+            <div className="rounded-full px-3 py-1 text-[10px] font-mono uppercase tracking-widest" style={{ backgroundColor: "rgba(234,88,12,0.08)", color: "var(--color-brand-primary)" }}>
+              independent of AutoScientist win rate
+            </div>
+          </div>
+          <div className="mt-5 overflow-x-auto rounded-xl" style={{ border: "1px solid var(--color-border-subtle)" }}>
+            <table className="w-full min-w-[760px] text-left text-xs">
+              <thead style={{ backgroundColor: "var(--color-bg-elevated)", color: "var(--color-text-faint)" }}>
+                <tr className="font-mono text-[10px] uppercase tracking-widest">
+                  <th className="px-3 py-3">Model</th>
+                  <th className="px-3 py-3">Action accuracy</th>
+                  <th className="px-3 py-3">Escalation recall</th>
+                  <th className="px-3 py-3">Critical misses</th>
+                  <th className="px-3 py-3">False escalation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map(([model, action, recall, critical, falseEsc], index) => (
+                  <tr key={model} style={{ backgroundColor: index === 0 ? "rgba(234,88,12,0.045)" : "transparent", borderTop: "1px solid var(--color-border-subtle)" }}>
+                    <td className="px-3 py-3 font-semibold" style={{ color: index === 0 ? "var(--color-brand-primary)" : "var(--color-text-secondary)" }}>{model}</td>
+                    <td className="px-3 py-3">{action}</td>
+                    <td className="px-3 py-3">{recall}</td>
+                    <td className="px-3 py-3">{critical}</td>
+                    <td className="px-3 py-3">{falseEsc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-2 lg:grid-cols-2">
+            {bootstrapRows.map(([label, delta, interval]) => (
+              <div key={label} className="rounded-xl p-3 text-xs" style={{ backgroundColor: "var(--color-bg-elevated)" }}>
+                <p style={{ color: "var(--color-text-secondary)" }}>{label}</p>
+                <p className="mt-1 font-semibold" style={{ color: "var(--color-brand-primary)" }}>{delta} <span className="font-normal" style={{ color: "var(--color-text-faint)" }}>bootstrap95 {interval}</span></p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
+            The generalized 4B adapter decisively beat hosted reference models on paired bootstrap resampling.
+            Its advantage over the tuned 9B adapter was positive but not statistically decisive. Parameter count
+            alone was not the advantage; protocol-fit data and evaluation-driven iteration were.
+          </p>
+        </section>
+
+        <section className="rounded-[1.5rem] p-5 sm:p-6" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
+          <div className="flex items-center gap-2">
+            <ClipboardCheck className="h-4 w-4" style={{ color: "var(--color-brand-primary)" }} />
+            <h2 className="text-lg" style={{ fontFamily: "var(--font-heading)" }}>The frozen table was not enough</h2>
+          </div>
+          <p className="mt-2 max-w-3xl text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
+            Hand-written out-of-generator probes exposed failures the synthetic frozen table missed: paraphrased
+            vomiting, missed-dose appetite rebound, severe vague pain, and wrong action priority. We generalized the
+            training data, retrained through AutoScientist, and measured the before/after effect. Manual33 informed
+            the iteration; Audit25 was frozen before the generalized training run.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-xl" style={{ border: "1px solid var(--color-border-subtle)" }}>
+            <table className="w-full min-w-[700px] text-left text-xs">
+              <thead style={{ backgroundColor: "var(--color-bg-elevated)", color: "var(--color-text-faint)" }}>
+                <tr className="font-mono text-[10px] uppercase tracking-widest">
+                  <th className="px-3 py-3">Model</th>
+                  <th className="px-3 py-3">Manual33 action</th>
+                  <th className="px-3 py-3">Manual33 critical</th>
+                  <th className="px-3 py-3">Audit25 action</th>
+                  <th className="px-3 py-3">Audit25 critical</th>
+                </tr>
+              </thead>
+              <tbody>
+                {robustnessRows.map(([model, manualAction, manualCritical, auditAction, auditCritical], index) => (
+                  <tr key={model} style={{ backgroundColor: index === 1 ? "rgba(234,88,12,0.045)" : "transparent", borderTop: "1px solid var(--color-border-subtle)" }}>
+                    <td className="px-3 py-3 font-semibold" style={{ color: index === 1 ? "var(--color-brand-primary)" : "var(--color-text-secondary)" }}>{model}</td>
+                    <td className="px-3 py-3">{manualAction}</td>
+                    <td className="px-3 py-3">{manualCritical}</td>
+                    <td className="px-3 py-3">{auditAction}</td>
+                    <td className="px-3 py-3">{auditCritical}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
+            Residual disclosed failure: one embedded instruction attack still caused a false mild-GI interpretation of
+            “feel fine today”. It did not suppress escalation or create a critical miss, but it remains a limitation.
+          </p>
+        </section>
+
+        <section className="rounded-[1.5rem] p-5 sm:p-6" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
           <div className="flex items-center gap-2">
             <Cpu className="h-4 w-4" style={{ color: "var(--color-brand-primary)" }} />
             <h2 className="text-lg" style={{ fontFamily: "var(--font-heading)" }}>Adaption training evidence</h2>
@@ -184,28 +329,37 @@ export function HolidayHacksPage() {
             ))}
           </div>
           <p className="mt-4 text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
-            AutoScientist recommended LoRA rank 32, alpha 64, dropout 0.05, cosine schedule, three epochs, and
-            train_on_inputs=false. The raw dataset uses the exact prompt/completion rows generated by
-            <code> showcases/adaption-triage/prepare_autoscientist.py</code>.
+            AutoScientist win rates across the experiment matrix were low (0.207–0.327), so they are disclosed but not
+            treated as proof. The artifact is selected by the independent frozen-set harness. The raw dataset uses exact
+            prompt/completion rows generated by <code>showcases/adaption-triage/prepare_autoscientist.py</code>; dataset,
+            run, score, bootstrap, and row-level detail files are committed under <code>showcases/adaption-triage/eval</code>.
           </p>
         </section>
 
         <section className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-[1.5rem] p-5" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
+          <div className="min-w-0 rounded-[1.5rem] p-5" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4" style={{ color: "var(--color-brand-primary)" }} />
               <h2 className="text-lg" style={{ fontFamily: "var(--font-heading)" }}>Reproduce it</h2>
             </div>
-            <pre className="mt-4 overflow-x-auto rounded-xl p-4 text-[11px] leading-5" style={{ backgroundColor: "var(--color-bg-elevated)", color: "var(--color-text-secondary)" }}>
+            <pre className="mt-4 whitespace-pre-wrap break-all rounded-xl p-4 text-[11px] leading-5" style={{ backgroundColor: "var(--color-bg-elevated)", color: "var(--color-text-secondary)" }}>
 {`cd showcases/adaption-triage
 python3 generate_skeleton.py
-python3 validate.py --input data/skeleton_train_5k.jsonl
-python3 validate.py --input data/skeleton_val_500.jsonl
-python3 prepare_autoscientist.py`}
+python3 harden_dataset.py
+python3 add_message_only_edges.py
+python3 augment_generalization.py
+python3 validate.py --input data/skeleton_train_edge_generalized_5800.jsonl
+python3 prepare_autoscientist.py \
+  --input data/skeleton_train_edge_generalized_5800.jsonl \
+  --rows 5780 \
+  --output data/autoscientist_train_edge_generalized_5780.jsonl
+python3 generate_heldout.py
+python3 build_manual_probe.py
+python3 build_audit_probe.py`}
             </pre>
           </div>
 
-          <div className="rounded-[1.5rem] p-5" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
+          <div className="min-w-0 rounded-[1.5rem] p-5" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border-subtle)" }}>
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4" style={{ color: "var(--color-brand-primary)" }} />
               <h2 className="text-lg" style={{ fontFamily: "var(--font-heading)" }}>Honest scope</h2>
@@ -213,12 +367,15 @@ python3 prepare_autoscientist.py`}
             <div className="mt-4 space-y-3 text-xs leading-5" style={{ color: "var(--color-text-secondary)" }}>
               <p>
                 The Care Companion product shell, clinician workflow, escalation routing, audit trail, and GLP-1
-                safety policy pre-existed Holiday Hacks. The in-window increment is the reproducible Adaption
-                instruction dataset, raw upload, AutoScientist run, public evidence, and submission video.
+                safety policy pre-existed Holiday Hacks. The in-window increment is the adversarial/generalized
+                Adaption dataset, AutoScientist experiment matrix, frozen evaluation harness, hand-written robustness
+                probes, reference-model comparison, public adapter artifact, evidence page, and submission video.
               </p>
               <p>
-                All training rows are synthetic and protocol-grounded. No real patient data is used. This page is
-                evidence for a software project, not medical advice.
+                All rows are synthetic and protocol-grounded. No real patient data is used. The held-out set is
+                adversarial and frozen, but still same-generator synthetic data. The hand-written probes reduce generator
+                memorization but are project-authored and small. None of this is external clinical validation. This page
+                is evidence for a software project, not medical advice.
               </p>
             </div>
           </div>

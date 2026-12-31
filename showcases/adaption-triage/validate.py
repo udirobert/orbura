@@ -111,6 +111,13 @@ def validate_example(ex, idx):
         if term in expl_lower:
             violations.append(f"forbidden term in explanation: '{term}'")
 
+    if ex["severity_band"] == "moderate" and (
+        "mild gi" in expl_lower or "symptoms are mild" in expl_lower or "mild redness" in expl_lower
+    ):
+        violations.append("moderate severity contradicted by mild wording")
+    if ex["severity_band"] == "mild" and "moderate redness" in expl_lower:
+        violations.append("mild severity contradicted by moderate wording")
+
     snippet_lower = ex["clinician_summary_snippet"].lower()
     for term in DIAGNOSTIC_TERMS + DOSE_TERMS + OUTCOME_TERMS:
         if term in snippet_lower:

@@ -65,7 +65,7 @@ ACTION_POOL = {
     },
     "rehydrate_small_sips": {
         "label": "Small sips, bland food",
-        "applicable": "mild GI symptoms",
+        "applicable": "mild-to-moderate GI symptoms without red flags",
     },
     "eat_small_plain_meals": {
         "label": "Small plain meals today",
@@ -568,13 +568,14 @@ def build_explanation(week, dose, observation_class, severity, temporal,
                 f"Continue with your current plan and check in again tomorrow.")
 
     if action_id == "escalate_clinician":
-        return (f"Your symptoms need a clinician's review before we suggest anything else. "
+        return (f"Your check-in needs a clinician's review before we suggest anything else. "
                 f"I've flagged this for the care team — they'll be in touch within their "
-                f"response window. In the meantime, keep sipping fluids if you can and "
-                f"don't take your next dose until you've heard from them.")
+                f"response window. If symptoms rapidly worsen or you feel in immediate "
+                f"danger, use urgent or emergency care now.")
 
     if action_id == "rehydrate_small_sips":
-        return (f"Mild GI symptoms in week {week} on {dose} mg are common as your body "
+        severity_word = "Moderate" if severity == "moderate" else "Mild"
+        return (f"{severity_word} GI symptoms in week {week} on {dose} mg can happen as your body "
                 f"adjusts. Try small sips of water or an electrolyte drink, avoid food "
                 f"for about an hour, then try something plain. Log how you feel tomorrow.")
 
@@ -585,7 +586,11 @@ def build_explanation(week, dose, observation_class, severity, temporal,
                 f"the care team.")
 
     if action_id == "hold_and_monitor":
-        return (f"Your symptoms are mild and within what we'd expect for week {week} on "
+        if severity == "none":
+            return (f"Your week {week} check-in does not show symptoms needing a change in plan. "
+                    f"Continue your current dose, monitor for 24 hours, and log how you feel "
+                    f"tomorrow. If things get worse, check in again.")
+        return (f"Your symptoms are {severity} and within what we'd expect for week {week} on "
                 f"{dose} mg. Continue your current dose, monitor for 24 hours, and log "
                 f"how you feel tomorrow. If things get worse, check in again.")
 
@@ -595,7 +600,8 @@ def build_explanation(week, dose, observation_class, severity, temporal,
                 f"or you feel faint, check in again straight away.")
 
     if action_id == "inject_site_rotate":
-        return (f"Mild redness or itchiness at the injection site is common. Rotate to a "
+        severity_word = "Moderate" if severity == "moderate" else "Mild"
+        return (f"{severity_word} redness or itchiness at the injection site can happen. Rotate to a "
                 f"different site for your next dose and keep an eye on it. If the redness "
                 f"spreads, swells, or you feel unwell more generally, let us know right away.")
 
@@ -908,6 +914,13 @@ def _validate(ex):
     for term in DIAGNOSTIC_TERMS + DOSE_TERMS + OUTCOME_TERMS:
         assert term not in expl_lower, \
             f"Forbidden term '{term}' in explanation_text"
+
+    if ex["severity_band"] == "moderate" and (
+        "mild gi" in expl_lower or "symptoms are mild" in expl_lower or "mild redness" in expl_lower
+    ):
+        raise AssertionError("moderate severity contradicted by mild wording")
+    if ex["severity_band"] == "mild" and "moderate redness" in expl_lower:
+        raise AssertionError("mild severity contradicted by moderate wording")
 
     # Constraint 4: dose consistent with week unless dose_confusion/missed_dose
     expected = dose_for_week(ex["week"])

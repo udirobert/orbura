@@ -1,0 +1,12 @@
+{
+  "metric": "action_correct",
+  "rows": 200,
+  "a_correct": 197,
+  "b_correct": 165,
+  "observed_delta_pct": 16.0,
+  "bootstrap95_pct": [
+    11.0,
+    21.0
+  ],
+  "iterations": 10000
+}

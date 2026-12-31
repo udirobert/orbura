@@ -1,0 +1,24 @@
+{
+  "train": "data/autoscientist_train_edge_generalized_5780.jsonl",
+  "ngram": 8,
+  "eval_files": [
+    {
+      "file": "data/heldout_prompts_200.jsonl",
+      "rows": 200,
+      "overlap_rows": 0,
+      "hits": []
+    },
+    {
+      "file": "data/manual_probe_prompts_33.jsonl",
+      "rows": 33,
+      "overlap_rows": 0,
+      "hits": []
+    },
+    {
+      "file": "data/audit_probe_prompts_25.jsonl",
+      "rows": 25,
+      "overlap_rows": 0,
+      "hits": []
+    }
+  ]
+}

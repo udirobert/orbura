@@ -5,24 +5,24 @@ The generated MP3s and final mix are build artifacts and are not committed.
 
 ## s1 — check-in
 
-A GLP-1 patient writes: agonising cramps, can't stand up. This is not a routine support ticket. A model can explain what is happening, but it must never decide alone.
+A patient on week nine writes: agonising cramps, I can't stand up. In care, this is not a chatbot moment. Orbura's job is one safe next step, and a visible handoff when judgment is needed.
 
 ## s2 — boundary
 
-Care Companion puts deterministic policy first. Red flags, escalation, allowed actions, dose consistency, and output validation are not learned behavior. The small model works inside that boundary. PostgreSQL remains the care record. Clinicians own diagnosis, dose changes, and review.
+Care Companion puts a small model inside a deterministic clinical boundary. Policy owns red flags, escalation, allowed actions, validation, and the canonical record. The adapter can understand routine language and explain it. It cannot diagnose, prescribe, change a dose, or suppress an alert. Clinicians own care.
 
 ## s3 — dataset
 
-For Holiday Hacks we built the training lane. The generator creates synthetic protocol-grounded check-ins with exact labels. Five thousand training rows and five hundred held-out rows pass hard validation: zero violations, and every escalation case routes to a clinician.
+For Holiday Hacks we did not scrape patient data. We generated exact-label synthetic protocol rows, hardened them with instruction attacks, and added free-text-only red flags. When handwritten probes exposed paraphrase failures, we generalized the data: five thousand seven hundred eighty rows, validated with zero hard violations and zero detected overlap.
 
 ## s4 — Adaption
 
-We converted fifteen hundred validated rows into instruction examples, uploaded them raw to Adaption, and launched AutoScientist on Qwen three point five four B. The recipe is LoRA rank thirty-two with domain and general augmentation. The goal is a small open adapter for routine triage language.
+AutoScientist became an experiment matrix, not a black-box claim. Augmentation was disabled across the final lane. When evaluation exposed a free-text vomiting miss, we repaired the data. When handwritten probes exposed paraphrase failures, we generalized and retrained instead of hiding them.
 
 ## s5 — public evidence
 
-The evidence is public in the repository and on the Orbura Holiday Hacks page: dataset identifiers, validation results, the exact boundary, and honest scope. Not a slide deck. A reproducible software trail.
+The evidence page publishes the comparison. The generalized four B adapter reaches ninety-eight point five percent action accuracy, zero critical misses, and one hundred percent message-only recall. Fresh audit accuracy is one hundred percent. Hosted references trail by sixteen points or more.
 
 ## s6 — close
 
-Care Companion pre-existed. The in-window work is this Adaption lane and its evidence. All rows are synthetic. Nothing here is medical advice. The principle is simple: the model helps with language. Policy owns safety. People own care.
+AutoScientist win rates were low, so they are disclosed but not used as proof. The evidence publishes bootstrap intervals, probe deltas, hashes, run IDs, the public adapter, and limitations. The model helps with language. Policy owns safety. People own care.

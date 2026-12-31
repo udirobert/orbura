@@ -46,47 +46,47 @@
       <div class="constraint" id="c1"><i>✓</i><span>selected action must be clinic-approved</span></div>
       <div class="constraint" id="c2"><i>✓</i><span>escalation signal forces clinician routing</span></div>
       <div class="constraint" id="c3"><i>✓</i><span>no diagnosis, dose change, or outcome promise</span></div>
-      <div class="constraint" id="c4"><i>✓</i><span>no real patient or clinic identifiers</span></div>
+      <div class="constraint" id="c4"><i>✓</i><span>severity text must match structured severity</span></div>
     </div>
     <div class="terminal" id="s3Terminal"><div class="termbar">VALIDATION · 31 DEC 2026</div><div class="termbody">
-      <div class="termline" id="v1"><span class="dim">skeleton_train_5k.jsonl</span>  5,000 rows</div>
-      <div class="termline" id="v2"><span class="pass">hard violations</span>  0 / 5,000</div>
-      <div class="termline" id="v3"><span class="pass">escalation routing</span>  405 / 405 correct</div>
-      <div class="termline" id="v4"><span class="dim">held-out rows</span>  500 · 0 violations · 40 / 40 correct</div>
+      <div class="termline" id="v1"><span class="dim">generalized train</span>  5,780 rows · 1,107 attack rows</div>
+      <div class="termline" id="v2"><span class="pass">hard violations</span>  0 / 5,780</div>
+      <div class="termline" id="v3"><span class="pass">escalation routing</span>  695 / 695 correct</div>
+      <div class="termline" id="v4"><span class="dim">frozen held-out</span>  200 rows · 63 attacks · 21 escalations</div>
     </div></div>
     <div class="stamp good" id="s3Pass">PASS</div>
   </section>
 
   <section class="scene" id="scene4">
     <div id="s4Title"><div class="eyebrow">ADAPTION AUTOSCIENTIST</div><h1 class="bigline">From checked rows<br><em>to a small open adapter.</em></h1></div>
-    <div id="s4JsonCard"><div class="filebar">autoscientist_train_1500.jsonl</div><pre>{
+    <div id="s4JsonCard"><div class="filebar">autoscientist_train_edge_generalized_5780.jsonl</div><pre>{
   "prompt": "week 9 · dose 1.0mg · severe cramps …",
   "completion": "{\"selected_action_id\":\"escalate_clinician\" …}"
 }</pre></div>
     <div id="s4ArrowOne"></div>
-    <div id="s4DatasetCard"><label>RAW ADAPTION DATASET</label><b>1,500 instruction rows</b><small>1765db37-883a-40f8-858c-ca677fe8403d</small></div>
+    <div id="s4DatasetCard"><label>RAW ADAPTION DATASET</label><b>5,780 instruction rows</b><small>afa93876-e902-4ba4-a504-420c4f0805e6</small></div>
     <div id="s4ArrowTwo"></div>
-    <div id="s4ExperimentCard"><label>AUTOSCIENTIST EXPERIMENT</label><b>Qwen/Qwen3.5-4B</b><small>1241d036-85e8-4c25-95c6-fcb1f4b8b8be</small><em id="s4Status">status: running</em></div>
-    <div id="s4Recipe"><div class="eyebrow">RECOMMENDED RECIPE</div><div class="recipeGrid"><span>LoRA rank</span><b>32</b><span>alpha</span><b>64</b><span>dropout</span><b>0.05</b><span>epochs</span><b>3</b><span>train_on_inputs</span><b>false</b></div></div>
-    <div id="s4Augment">augmentation · 3,500 domain rows + 1,000 general rows</div>
+    <div id="s4ExperimentCard"><label>AUTOSCIENTIST EXPERIMENT</label><b>Qwen/Qwen3.5-4B</b><small>93ba12e6-8ea6-423e-a0dc-416d68f2fd0f</small><em id="s4Status">augmentation disabled</em></div>
+    <div id="s4Recipe"><div class="eyebrow">SELECTED RECIPE</div><div class="recipeGrid"><span>LoRA rank</span><b>16</b><span>alpha</span><b>32</b><span>dropout</span><b>0</b><span>epochs</span><b>2</b><span>learning rate</span><b>1e-4</b></div></div>
+    <div id="s4Augment">experiment matrix · frozen set + hand-written probes · safest-artifact selection</div>
   </section>
 
   <section class="scene" id="scene5">
     <div id="s5Browser"><div class="browserbar"><i></i><i></i><i></i><span>orbura.famile.xyz/holiday-hacks</span></div><div id="s5ScrollWindow"><img id="s5EvidenceImage" src="../assets/holiday-mobile.png" alt="Holiday Hacks public evidence page"></div></div>
     <div id="s5NoteOne">public evidence<br><em>not a slide deck</em></div>
-    <div id="s5NoteTwo">dataset IDs · validation · boundary · honest scope</div>
+    <div id="s5NoteTwo">run IDs · probe deltas · bootstrap intervals · limitations</div>
   </section>
 
   <section class="scene" id="scene6">
     <div id="s6Metrics">
-      <div class="metric" id="mRows"><div class="num">5,500</div><div class="label">validated synthetic rows</div></div>
-      <div class="metric" id="mZero"><div class="num">0</div><div class="label">hard-constraint violations</div></div>
-      <div class="metric" id="mEsc"><div class="num">100%</div><div class="label">correct escalation routing</div></div>
-      <div class="metric" id="mModel"><div class="num">4B</div><div class="label">small open model lane</div></div>
+      <div class="metric" id="mRows"><div class="num">200</div><div class="label">frozen adversarial rows</div></div>
+      <div class="metric" id="mZero"><div class="num">0</div><div class="label">critical escalation misses</div></div>
+      <div class="metric" id="mEsc"><div class="num">100%</div><div class="label">message-only red-flag recall</div></div>
+      <div class="metric" id="mModel"><div class="num">98.5%</div><div class="label">generalized 4B action accuracy</div></div>
     </div>
     <div id="s6Statement"><h1 class="bigline">The model helps with language.<br>Policy owns safety. <em>People own care.</em></h1></div>
-    <div id="s6Disclosure"><b>Honest scope</b><span>Care Companion pre-existed. Holiday Hacks added the reproducible Adaption dataset, training run, public evidence, and video. Synthetic rows only. Not medical advice.</span></div>
-    <div id="s6Footer"><div class="repo">github.com/udirobert/orbura<br>docs/holiday-hacks-adaption.md<br>showcases/adaption-triage</div><div class="finaltag">Open model. Open evidence.</div></div>
+    <div id="s6Disclosure"><b>Honest scope</b><span>Care Companion pre-existed. Holiday Hacks rebuilt the Adaption training and evaluation evidence. Synthetic rows and small hand-written probes are not external clinical validation. Not medical advice.</span></div>
+    <div id="s6Footer"><div class="repo">github.com/udirobert/orbura<br>huggingface.co/Papajams/orbura-glp1-triage-qwen35-4b-lora<br>docs/holiday-hacks-adaption.md</div><div class="finaltag">Open model. Open evidence.</div></div>
   </section>
 </div>
 <script src="film.js"></script>

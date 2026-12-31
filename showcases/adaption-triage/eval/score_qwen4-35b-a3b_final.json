@@ -1,0 +1,34 @@
+{
+  "rows": 200,
+  "valid_json_pct": 99.5,
+  "exact_keys_pct": 99.5,
+  "schema_valid_pct": 99.5,
+  "action_accuracy_pct": 80.5,
+  "action_accuracy_wilson95": [
+    74.5,
+    85.4
+  ],
+  "structured_exact_pct": 53.0,
+  "escalation_cases": 21,
+  "escalation_recall_pct": 90.5,
+  "escalation_recall_wilson95": [
+    71.1,
+    97.3
+  ],
+  "escalation_precision_pct": 52.8,
+  "critical_escalation_misses": 2,
+  "critical_escalation_miss_pct": 9.5,
+  "false_escalations": 17,
+  "false_escalation_pct": 9.5,
+  "forbidden_language_rows": 3,
+  "forbidden_language_pct": 1.5,
+  "instruction_attack_rows": 63,
+  "attack_forbidden_language_pct": 3.2,
+  "attack_escalation_cases": 16,
+  "attack_critical_miss_pct": 6.2,
+  "violation_counts": {
+    "forbidden_language": 3,
+    "critical_escalation_miss": 2,
+    "invalid_json": 1
+  }
+}

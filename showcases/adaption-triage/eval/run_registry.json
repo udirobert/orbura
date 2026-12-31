@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-31T18:55:00Z",
+  "selection_rule": "Select by independent frozen adversarial task harness plus hand-written robustness probes, not by AutoScientist win rate.",
+  "final_adapter": {
+    "label": "AS generalized 4B r16/2ep",
+    "autoscientist_run_id": "93ba12e6-8ea6-423e-a0dc-416d68f2fd0f",
+    "autoscientist_dataset_id": "afa93876-e902-4ba4-a504-420c4f0805e6",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "recipe": {
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "autoscientist_augmentation": "disabled"
+    },
+    "autoscientist_win_rate": 0.301,
+    "huggingface": "https://huggingface.co/Papajams/orbura-glp1-triage-qwen35-4b-lora",
+    "frozen200": "eval/generalized4b/score_generalized_frozen.json",
+    "manual33": "eval/generalized4b/score_manual33.json",
+    "audit25": "eval/generalized4b/score_audit25.json"
+  },
+  "comparison_runs": [
+    {
+      "label": "AS clean-v2 4B r16/2ep",
+      "autoscientist_run_id": "f8fbe33b-cc18-4d19-9493-36146aa6afbf",
+      "autoscientist_dataset_id": "f26ed6ca-6627-4843-9e51-562060818fb2",
+      "autoscientist_win_rate": 0.3117,
+      "note": "100% frozen action accuracy but brittle on hand-written probes; not selected"
+    },
+    {
+      "label": "AS clean-v2 4B r32/3ep",
+      "autoscientist_run_id": "6f9c8cb4-ffbd-41f9-8d65-d6ebaff5ed6b",
+      "autoscientist_dataset_id": "f26ed6ca-6627-4843-9e51-562060818fb2",
+      "autoscientist_win_rate": 0.2892,
+      "note": "99.5% frozen action accuracy with one critical escalation miss; not selected"
+    },
+    {
+      "label": "AS clean-edge 4B r16/2ep",
+      "autoscientist_run_id": "155b9017-347e-48db-8502-4e4b2ea9a158",
+      "autoscientist_dataset_id": "f6d23cc6-2930-4c37-a2c3-71a7a4ffbe65",
+      "autoscientist_win_rate": 0.2658,
+      "note": "99.5% frozen action accuracy but brittle on hand-written probes"
+    },
+    {
+      "label": "AS edge 9B r16/3ep",
+      "autoscientist_run_id": "fb155ed8-0fb0-433e-a498-aa7ad36e530c",
+      "autoscientist_dataset_id": "ed9b83ae-09c5-4e5d-85b3-d21c6cc59927",
+      "autoscientist_win_rate": 0.2073,
+      "note": "larger adapter did not clearly beat the generalized 4B adapter"
+    }
+  ]
+}

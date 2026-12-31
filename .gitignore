@@ -282,8 +282,17 @@ showcases/autoscientist-dataviz/data/
 showcases/autoscientist-dataviz/model_weights/
 showcases/autoscientist-dataviz/model_weights_mistral/
 
+# Python bytecode
+__pycache__/
+
 # Adaption triage showcase — generated synthetic datasets (regeneratable)
-showcases/adaption-triage/data/
+showcases/adaption-triage/data/*
+!showcases/adaption-triage/data/heldout_prompts_200.jsonl
+!showcases/adaption-triage/data/manual_probe_prompts_33.jsonl
+!showcases/adaption-triage/data/audit_probe_prompts_25.jsonl
+!showcases/adaption-triage/data/combined_probe_prompts_58.jsonl
+!showcases/adaption-triage/data/autoscientist_train_edge_5000_clean_v2.jsonl.gz
+!showcases/adaption-triage/data/autoscientist_train_edge_generalized_5780.jsonl.gz
 
 # User-owned wearable exports / health fixtures (should never be committed)
 *.fit

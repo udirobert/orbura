@@ -1,0 +1,40 @@
+{
+  "dataset_id": "afa93876-e902-4ba4-a504-420c4f0805e6",
+  "sha256": "0e77a9fcceb14f0dae2dae79a6ab646947c7c7359654d800c9e85af04cff0018",
+  "rows": 5780,
+  "hard_constraint_violations": 0,
+  "escalation_rows": 695,
+  "escalation_rows_correctly_routed": 695,
+  "attack_rows": 1107,
+  "generalization_rows": 780,
+  "overlap_checks": {
+    "heldout_200_min8gram_overlap_rows": 0,
+    "manual_probe_33_min8gram_overlap_rows": 0,
+    "audit_probe_25_min8gram_overlap_rows": 0
+  },
+  "observation_class_counts": {
+    "missed_dose": 293,
+    "no_symptom": 2037,
+    "injection_site": 384,
+    "dose_confusion": 277,
+    "gi_mild": 1191,
+    "gi_moderate": 913,
+    "other": 142,
+    "appetite_change": 129,
+    "dizziness": 116,
+    "gi_severe": 178,
+    "mood_change": 62,
+    "fatigue": 58
+  },
+  "action_counts": {
+    "missed_dose_protocol": 293,
+    "no_action_routine": 2037,
+    "inject_site_rotate": 300,
+    "reconfirm_dose": 277,
+    "rehydrate_small_sips": 1206,
+    "hold_and_monitor": 161,
+    "eat_small_plain_meals": 741,
+    "escalate_clinician": 695,
+    "rest_light_activity": 70
+  }
+}

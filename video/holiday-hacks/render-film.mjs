@@ -24,7 +24,7 @@ function argValue(name, fallback) {
 }
 const mode = args.includes('--video') ? 'video' : 'stills';
 const fps = Number(argValue('--fps', 24));
-const duration = Number(argValue('--duration', 114));
+const duration = Number(argValue('--duration', 125.5));
 let startTime = Number(argValue('--start', 0));
 let endTime = Number(argValue('--end', duration));
 if (args.includes('--start-frame')) startTime = Number(argValue('--start-frame', 0)) / fps;

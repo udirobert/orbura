@@ -1,13 +1,13 @@
 /* Deterministic Orbura evidence-film timeline. The renderer seeks absolute time. */
 const SCENES = [
-  { id: 'scene1', key: 'CHECK-IN', start: 0, end: 15 },
-  { id: 'scene2', key: 'BOUNDARY', start: 15, end: 34 },
-  { id: 'scene3', key: 'DATASET', start: 34, end: 54 },
-  { id: 'scene4', key: 'ADAPTION', start: 54, end: 76 },
-  { id: 'scene5', key: 'PUBLIC EVIDENCE', start: 76, end: 94 },
-  { id: 'scene6', key: 'OPEN EVIDENCE', start: 94, end: 114 },
+  { id: 'scene1', key: 'CHECK-IN', start: 0, end: 13 },
+  { id: 'scene2', key: 'BOUNDARY', start: 13, end: 36.5 },
+  { id: 'scene3', key: 'DATASET', start: 36.5, end: 60 },
+  { id: 'scene4', key: 'ADAPTION', start: 60, end: 83.5 },
+  { id: 'scene5', key: 'PUBLIC EVIDENCE', start: 83.5, end: 104 },
+  { id: 'scene6', key: 'OPEN EVIDENCE', start: 104, end: 125.5 },
 ];
-const DURATION = 114;
+const DURATION = 125.5;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
@@ -70,6 +70,7 @@ function sceneState(t) {
   return active;
 }
 function renderScene1(t) {
+  t = 0 + (t - 0) * (15 / 13);
   enter(els.s1.phone, ramp(t, .2, 2.0), -90, 20);
   const scrollP = smooth(ramp(t, 4.0, 13.2));
   const img = els.s1.phoneImg;
@@ -80,6 +81,7 @@ function renderScene1(t) {
   stampIn(els.s1.stamp, ramp(t, 9.0, 10.3), -8);
 }
 function renderScene2(t) {
+  t = 15 + (t - 13) * (19 / 23.5);
   enter(els.s2.title, ramp(t, 15.2, 16.7), 0, 34);
   els.s2.nodes.forEach((node, i) => enter(node, ramp(t, 17.0 + i * .55, 18.2 + i * .55), 0, 40));
   const railP = smooth(ramp(t, 17.2, 21.2));
@@ -93,6 +95,7 @@ function renderScene2(t) {
   enter(els.s2.verdict, ramp(t, 27.5, 29.3), 30, 30);
 }
 function renderScene3(t) {
+  t = 34 + (t - 36.5) * (20 / 23.5);
   enter(els.s3.title, ramp(t, 34.2, 35.7), 0, 34);
   els.s3.rows.forEach((row, i) => enter(row, ramp(t, 36.0 + i * .8, 37.2 + i * .8), -45, 22));
   enter(els.s3.panel, ramp(t, 38.0, 39.2), 55, 20);
@@ -102,6 +105,7 @@ function renderScene3(t) {
   stampIn(els.s3.pass, ramp(t, 49.6, 50.8), -8);
 }
 function renderScene4(t) {
+  t = 54 + (t - 60) * (22 / 23.5);
   enter(els.s4.title, ramp(t, 54.2, 55.8), 0, 34);
   enter(els.s4.json, ramp(t, 56.4, 57.7), -55, 20);
   opacity(els.s4.a1, ramp(t, 58.4, 59.0));
@@ -114,6 +118,7 @@ function renderScene4(t) {
   els.s4.status.style.boxShadow = `0 0 ${18 + pulse * 16}px rgba(245,158,11,${.15 + pulse * .12})`;
 }
 function renderScene5(t) {
+  t = 76 + (t - 83.5) * (18 / 20.5);
   enter(els.s5.browser, ramp(t, 76.2, 77.8), -70, 26);
   enter(els.s5.note1, ramp(t, 78.2, 79.8), 55, 20);
   enter(els.s5.note2, ramp(t, 81.0, 82.2), 35, 22);
@@ -124,6 +129,7 @@ function renderScene5(t) {
   img.style.transform = `translateY(${-maxScroll * p}px)`;
 }
 function renderScene6(t) {
+  t = 94 + (t - 104) * (20 / 21.5);
   els.s6.metrics.forEach((metric, i) => enter(metric, ramp(t, 94.3 + i * .55, 95.5 + i * .55), 0, 45));
   enter(els.s6.statement, ramp(t, 97.2, 98.8), 0, 34);
   enter(els.s6.disclosure, ramp(t, 99.3, 100.6), 50, 18);
