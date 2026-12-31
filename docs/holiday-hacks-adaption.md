@@ -1,6 +1,6 @@
 # Orbura Care Companion × Adaption — Holiday Hacks submission evidence
 
-> Status: **final evidence in preparation, not submitted, 2026-12-31**. This
+> Status: **final evidence prepared, deployment in progress, not submitted, 2026-12-31**. This
 > document separates the live product baseline from the Holiday Hacks training
 > and evaluation work. The form has **not** been submitted.
 
@@ -402,7 +402,7 @@ https://github.com/udirobert/orbura
 **Video:**
 
 ```text
-TBD — final generalized-evidence film rendered locally; upload pending
+https://youtu.be/3kbVkcMPxtc
 ```
 
 **Public adapter:**

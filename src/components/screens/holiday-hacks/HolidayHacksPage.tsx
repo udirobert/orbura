@@ -129,7 +129,7 @@ export function HolidayHacksPage() {
               Open adapter <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://youtu.be/9b0R9xE9PZo"
+              href="https://youtu.be/3kbVkcMPxtc"
               target="_blank"
               rel="noreferrer"
               className="min-h-11 inline-flex items-center gap-2 rounded-full px-4 text-xs font-semibold"
